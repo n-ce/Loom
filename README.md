@@ -1,24 +1,25 @@
 # Loom
 
-Loom is a modern, fluid music player interface prototype built with **SolidJS** and **Vite**. It features a dynamic screen navigation system and a smooth, responsive layout designed for mobile and web.
+Loom is a high-performance, fluid music player interface prototype built with **SolidJS** and **Vite**. It features a custom-engineered navigation system and a smooth, responsive layout optimized for both mobile and desktop environments.
 
-## Features
+## Technical Highlights
 
-- **Fluid Navigation**: Seamless transitions between Search, Library, Collection, Player, and Queue screens.
-- **Dynamic Views**: Real-time screen stacking and layout management.
-- **Performance**: Powered by SolidJS for high-performance UI updates.
-- **Developer Ready**: Includes **Eruda** for mobile debugging during development.
-- **Modern Tech Stack**: TypeScript, Vite, and SolidJS.
+- **Custom Scroll Animation Engine**: A 60fps manual animation loop using `requestAnimationFrame` with **EaseInOutQuad** easing. This provides perfect cross-browser consistency and fixes native smooth-scrolling limitations in browsers like Firefox.
+- **Promise-Based Coordination**: Uses an asynchronous navigation flow (`Promise.all()`) to perfectly synchronize multi-container transitions between the vertical viewport and horizontal surface layers.
+- **Metadata-Driven Architecture**: Screen behaviors, layouts, and rendering logic are defined declaratively in a central configuration, making the engine lightweight and easily extensible.
+- **Adaptive Responsive Design**:
+  - **Portrait**: A mobile-optimized vertical stack with a horizontal "Surface Layer" for primary navigation.
+  - **Landscape**: A modern, floating UI with a centered navigation bar and content-adaptive width.
+- **Zero-Latency UI**: Powered by SolidJS's fine-grained reactivity and memoization for the fastest possible UI updates.
 
 ## Getting Started
 
 ### Prerequisites
 
-You'll need [Node.js](https://nodejs.org/) installed on your machine.
+- [Node.js](https://nodejs.org/) (Latest LTS)
+- NPM or PNPM
 
 ### Installation
-
-Clone the repository and install the dependencies:
 
 ```bash
 npm install
@@ -26,27 +27,19 @@ npm install
 
 ### Development
 
-Start the development server:
-
 ```bash
 npm run dev
 ```
-
 The application will be available at `http://localhost:3000`.
 
 ### Building for Production
 
-To create an optimized production build:
-
 ```bash
 npm run build
 ```
-
-The output will be in the `dist` folder.
+The optimized output is generated in the `docs/` folder, ready for deployment (e.g., GitHub Pages).
 
 ### Preview Production Build
-
-To preview the production build locally:
 
 ```bash
 npm run serve
@@ -54,11 +47,11 @@ npm run serve
 
 ## Available Screens
 
-- **Search**: Find music and browse results.
-- **Library**: Access your collections and playlists.
-- **List/Collection**: Detailed view of albums or playlists.
-- **Player (Now Playing)**: Full-screen player controls.
-- **Queue**: Manage upcoming tracks.
+- **Search**: Discovery and real-time results.
+- **Library**: User collections and playlists.
+- **Collection View**: Detailed asset and track listings.
+- **Player**: Full-screen "Now Playing" interface.
+- **Queue**: Interactive "Up Next" management.
 
 ## License
 
